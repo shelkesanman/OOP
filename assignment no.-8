@@ -1,0 +1,52 @@
+#include <iostream>
+using namespace std;
+
+
+class Person {
+public:
+    string name;
+    int age;
+
+
+    void displayPerson() const {
+        cout << "Name: " << name << "\nAge: " << age << endl;
+    }
+};
+
+
+class Employee : public Person {
+public:
+    int employeeID;
+    double salary;
+
+
+    void displayEmployee() const {
+        displayPerson(); // Reuse base class display
+        cout << "Employee ID: " << employeeID << "\nSalary: $" << salary << endl;
+    }
+};
+
+
+class Manager : public Employee {
+public:
+    string department;
+    int teamSize;
+
+
+    void displayManager() const {
+        displayEmployee(); // Reuse intermediate class display
+        cout << "Department: " << department << "\nTeam Size: " << teamSize << endl;
+    }
+};
+
+int main() {
+    cout << "--- Manager Record ---" << endl;
+    Manager m1("Ganesh Gund", 48, 1452, 50000.00, "Engineering", 1⁶);
+    m1.displayManager();
+
+    cout << "\n--- Employee Record ---" << endl;
+    Employee emp("Mitesh Patil", 29, 2679, 80000.00);
+    emp.displayEmployee();
+
+    return 0;
+}
