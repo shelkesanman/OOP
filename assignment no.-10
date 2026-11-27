@@ -1,0 +1,18 @@
+#include<iostream>
+using namespace std;
+
+template<typename T>
+void findlarger(T a, T b)
+{
+    if(a>b)
+        cout<<"Larger is:"<<a<<endl;
+    else
+        cout<<"Larger is:"<<b<<endl;
+}
+int main()
+{
+    findlarger(10,20);
+    findlarger(9.9,5.5);
+
+    return 0;
+}
