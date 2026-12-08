@@ -1,0 +1,38 @@
+#include<iostream>
+#include<fstream>
+using namespace std;
+
+int main()
+{
+    string name;
+    int rollno;
+    float marks;
+
+    cout<<"Enter Student Name: ";
+    cin>>name;
+
+    cout<<"Enter Roll No: ";
+    cin>>rollno;
+
+    cout<<"Enter Marks: ";
+    cin>>marks;
+
+    ofstream fout("student.txt");
+    fout<<name<<" "<<rollno<<" "<<marks;
+    fout.close();
+
+    cout<<"\nStudent Record Saved Successfully";
+
+    ifstream fin("student.txt");
+
+    fin>>name>>rollno>>marks;
+
+    cout<<"\n\nStudent Details";
+    cout<<"\nName: "<<name;
+    cout<<"\nRoll No: "<<rollno;
+    cout<<"\nMarks: "<<marks;
+
+    fin.close();
+
+    return 0;
+}
