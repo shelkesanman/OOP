@@ -1,0 +1,33 @@
+#include<iostream>
+#include<fstream>
+using namespace std;
+
+int main()
+{
+    string data;
+
+    ofstream fout("document.txt",ios::out);
+    fout<<"Welcome to C++ File Handling";
+    fout.close();
+
+    cout<<"File Created Successfully";
+
+    ofstream fout2("document.txt",ios::app);
+    fout2<<"\nThis is Updated Data";
+    fout2.close();
+
+    cout<<"\nFile Updated Successfully";
+
+    ifstream fin("document.txt");
+
+    cout<<"\n\nFile Contents:";
+
+    while(getline(fin,data))
+    {
+        cout<<"\n"<<data;
+    }
+
+    fin.close();
+
+    return 0;
+}
